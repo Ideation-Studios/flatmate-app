@@ -12,7 +12,10 @@ export function Sheet({ open, onClose, label, children }: { open: boolean; onClo
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
-    ref.current?.querySelector<HTMLElement>("input, button, a, select")?.focus();
+    // Start in the first field if there is one; otherwise on the dialog itself, so a
+    // long sheet opens at the top instead of scrolling down to its first button.
+    const field = ref.current?.querySelector<HTMLElement>("input, select, textarea");
+    (field ?? ref.current)?.focus({ preventScroll: !field });
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     document.addEventListener("keydown", onKey);
     return () => {
@@ -24,7 +27,7 @@ export function Sheet({ open, onClose, label, children }: { open: boolean; onClo
   if (!open) return null;
   return (
     <div className="scrim" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-label={label} ref={ref}>
+      <div className="sheet" role="dialog" aria-modal="true" aria-label={label} ref={ref} tabIndex={-1}>
         <div className="grab" />
         {children}
       </div>

@@ -1,5 +1,6 @@
 import type { Candidate, HabitKey, Habits, Profile, Role } from "./types";
 import { inr } from "./format";
+import { DEFAULT_ROOM } from "./room";
 
 /**
  * Rule-based match score, 0 to 99.
@@ -27,32 +28,37 @@ export function sharedHabits(a: Habits, b: Habits): number {
   return HABITS.filter((h) => a[h.key] === b[h.key]).length;
 }
 
-/** The rent a lister is asking for, used when scoring seekers for their room. */
-export const MY_ROOM_RENT = 9000;
+/** Points per factor, before the cap at 99. Shown as "how your score adds up". */
+export type ScoreParts = { budget: number; distance: number; habits: number };
+export const PART_MAX: ScoreParts = { budget: 35, distance: 25, habits: 40 };
 
-export type Scored = { candidate: Candidate; score: number; reasons: string[] };
+export type Scored = { candidate: Candidate; score: number; reasons: string[]; parts: ScoreParts };
 
-export function scoreCandidate(me: Profile, c: Candidate): Scored {
-  let s = 0;
+/** roomRent is the lister's asking rent, used to check a seeker's budget. */
+export function scoreCandidate(me: Profile, c: Candidate, roomRent = DEFAULT_ROOM.rent): Scored {
   const reasons: string[] = [];
+  let budget: number;
+  let distance: number;
   if (c.kind === "listing") {
-    const { rent, distanceKm, habits } = c.item;
-    s += rent <= me.budget ? 35 : Math.max(0, 35 - (rent - me.budget) / 80);
+    const { rent, distanceKm } = c.item;
+    budget = rent <= me.budget ? 35 : Math.max(0, 35 - (rent - me.budget) / 80);
     reasons.push(rent <= me.budget ? "Within your budget" : `${inr(rent - me.budget)} over budget`);
-    s += Math.max(0, 25 - distanceKm * 3);
-    const n = sharedHabits(me.habits, habits);
-    s += n * 8;
-    reasons.push(`${n} of 5 habits in common`);
+    distance = Math.max(0, 25 - distanceKm * 3);
   } else {
-    const { budget, distanceKm, habits } = c.item;
-    s += budget >= MY_ROOM_RENT ? 35 : Math.max(0, 35 - (MY_ROOM_RENT - budget) / 80);
-    reasons.push(budget >= MY_ROOM_RENT ? "Budget covers the rent" : `Budget is ${inr(MY_ROOM_RENT - budget)} short`);
-    s += distanceKm === 0 ? 18 : Math.max(0, 25 - distanceKm * 3);
-    const n = sharedHabits(me.habits, habits);
-    s += n * 8;
-    reasons.push(`${n} of 5 habits in common`);
+    const { budget: theirs, distanceKm } = c.item;
+    budget = theirs >= roomRent ? 35 : Math.max(0, 35 - (roomRent - theirs) / 80);
+    reasons.push(theirs >= roomRent ? "Budget covers the rent" : `Budget is ${inr(roomRent - theirs)} short`);
+    distance = distanceKm === 0 ? 18 : Math.max(0, 25 - distanceKm * 3);
   }
-  return { candidate: c, score: Math.round(Math.min(99, s)), reasons };
+  const n = sharedHabits(me.habits, c.item.habits);
+  reasons.push(`${n} of 5 habits in common`);
+  const habits = n * 8;
+  return {
+    candidate: c,
+    score: Math.round(Math.min(99, budget + distance + habits)),
+    reasons,
+    parts: { budget: Math.round(budget), distance: Math.round(distance), habits },
+  };
 }
 
 export function matchLabel(score: number): string {
@@ -61,13 +67,13 @@ export function matchLabel(score: number): string {
   return "Some differences";
 }
 
-export function rankCandidates(me: Profile, role: Role, candidates: Candidate[]): Scored[] {
+export function rankCandidates(me: Profile, role: Role, candidates: Candidate[], roomRent?: number): Scored[] {
   return candidates
     .filter((c) => {
       const d = c.item.distanceKm;
       return d === 0 || d <= me.radiusKm + 1;
     })
     .filter((c) => (role === "seeker" ? c.kind === "listing" : c.kind === "seeker"))
-    .map((c) => scoreCandidate(me, c))
+    .map((c) => scoreCandidate(me, c, roomRent))
     .sort((a, b) => b.score - a.score);
 }

@@ -1,0 +1,14 @@
+/* Phones: search, lifestyle, room, listing. Wide screens: search, room and listing left, lifestyle right. */
+.cols { display: grid; grid-template-areas: "search" "life" "room" "listing"; }
+.search { grid-area: search; }
+.life { grid-area: life; }
+.room { grid-area: room; }
+.listing { grid-area: listing; }
+@media (min-width: 1100px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-areas: "search life" "room life" "listing life";
+    column-gap: 32px; align-items: start;
+  }
+}

@@ -1,0 +1,49 @@
+/* Ask FlatMate: chat in the normal scrolling view, composer pinned to the bottom. */
+.page { display: flex; flex-direction: column; }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.reset { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--app); font-size: 14px; font-weight: 600; color: var(--ink); }
+
+/* Empty state */
+.hero { margin-top: 20px; background: var(--app); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); }
+.hero :global(.h2) { margin: 12px 0 14px; }
+.spark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--rose-l); color: var(--rose-ink); }
+.suggest { display: grid; gap: 8px; }
+.suggest button { text-align: left; min-height: 48px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--sur); font-size: 15px; font-weight: 500; color: var(--ink); line-height: 1.35; transition: border-color .15s, background .15s; }
+
+/* Conversation */
+.log { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 16px; }
+.log:empty { display: none; }
+.me { justify-self: end; max-width: 85%; background: var(--rose-l); color: var(--ink); border-radius: 20px 20px 6px 20px; padding: 10px 14px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bot { display: flex; gap: 10px; align-items: flex-start; }
+.botIcon { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: #fff; margin-top: 2px; }
+.botBody { min-width: 0; flex: 1; font-size: 15px; line-height: 1.55; color: var(--ink); overflow-wrap: anywhere; }
+.botBody p { margin: 0 0 10px; white-space: pre-wrap; }
+.botBody ul { margin: 0 0 10px; padding-left: 20px; }
+.botBody li { margin: 2px 0; }
+.botBody li::marker { color: var(--rose); }
+.copy { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; margin-left: -12px; border: 0; border-radius: 99px; background: none; font-size: 13px; font-weight: 600; color: var(--mute); }
+
+.typing { display: inline-flex; gap: 5px; padding: 10px 0; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--mute); opacity: .35; animation: blink 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .2s; }
+.typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .typing i { animation: none; opacity: .6; } }
+
+.problem { margin-top: 16px; display: grid; gap: 4px; padding: 14px 16px; border-radius: 16px; background: var(--sur); border: 1px solid var(--line); font-size: 14px; color: var(--mute); }
+.problem b { color: var(--ink); font-size: 15px; }
+.dev { font-size: 12px; }
+
+/* Composer */
+.composer { margin-top: auto; position: sticky; bottom: 0; display: flex; align-items: flex-end; gap: 8px; padding: 16px 0 6px; background: linear-gradient(to bottom, transparent, var(--app) 14px); }
+.composer textarea { flex: 1; resize: none; min-height: 52px; max-height: 160px; field-sizing: content; padding: 14px 18px; border: 1px solid var(--line); border-radius: 26px; background: var(--app); font: inherit; font-size: 16px; line-height: 1.4; color: var(--ink); box-shadow: var(--shadow); }
+.composer textarea:focus-visible { outline: 2px solid var(--rose); outline-offset: 1px; }
+.send { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--rose); color: #fff; transition: opacity .15s; }
+.send:disabled { opacity: .35; }
+.note { margin: 2px 0 0; text-align: center; font-size: 12px; color: var(--mute); }
+.log + .problem, .hero + .log { margin-top: 16px; }
+
+@media (hover: hover) {
+  .suggest button:hover { border-color: var(--rose); background: var(--app); }
+  .reset:hover, .copy:hover { color: var(--rose-ink); }
+}

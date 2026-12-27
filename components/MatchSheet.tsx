@@ -19,7 +19,7 @@ export function MatchSheet({ match, onClose }: { match: Candidate | null; onClos
       {match && (
         <div style={{ textAlign: "center", padding: "8px 0" }}>
           <div style={{ display: "flex", justifyContent: "center", margin: "12px 0 16px" }}>
-            <div className="avatar" style={{ width: 80, height: 80, fontSize: 26, background: "#64748b", border: "3px solid var(--app)", marginRight: -10 }}>
+            <div className="avatar" style={{ width: 80, height: 80, fontSize: 26, background: "var(--forest)", color: "#fff", border: "3px solid var(--app)", marginRight: -10 }}>
               RM
             </div>
             <div

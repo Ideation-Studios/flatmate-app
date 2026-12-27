@@ -1,0 +1,19 @@
+.wrap { position: absolute; inset: 0; background: var(--map-ground); }
+.map { position: absolute; inset: 0; }
+.fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mute); font-size: 14px; }
+
+/* Price pin: a white pill with a small tail, rose when they already liked you,
+   ink when selected. 44px tall hit area through padding. */
+.pin { position: relative; display: grid; place-items: center; min-width: 44px; height: 34px; margin-bottom: 10px; padding: 0 12px; border-radius: 99px; border: 0; background: var(--app); color: var(--ink); font: 700 14px/1 "Inter Variable", Inter, sans-serif; letter-spacing: -0.01em; box-shadow: 0 2px 4px rgba(20, 20, 19, .12), 0 8px 18px -6px rgba(20, 20, 19, .35); cursor: pointer; transition: transform .15s var(--ease), background .15s, color .15s; }
+.pin::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 10px; height: 10px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.pin:hover { transform: scale(1.06); }
+.liked { background: var(--rose); color: #fff; }
+.person { width: 40px; min-width: 40px; height: 40px; padding: 0; background: var(--av, var(--forest)); color: #fff; font-size: 16px; border: 3px solid var(--app); }
+.person::after { display: none; }
+.person.liked { box-shadow: 0 0 0 3px var(--rose), 0 8px 18px -6px rgba(20, 20, 19, .35); }
+.active, .active.liked { background: var(--ink); color: var(--app); transform: scale(1.12); }
+.person.active { background: var(--av, var(--forest)); color: #fff; box-shadow: 0 0 0 3px var(--ink), 0 8px 18px -6px rgba(20, 20, 19, .35); }
+.pin:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* The searched centre: a blue dot with a soft halo. */
+.me { width: 18px; height: 18px; border-radius: 50%; background: var(--blue); border: 3px solid var(--app); box-shadow: 0 0 0 8px color-mix(in srgb, var(--blue) 18%, transparent), 0 2px 6px rgba(20, 20, 19, .3); }

@@ -1,27 +1,50 @@
-.pic { height: 164px; position: relative; flex: none; background: var(--sur); }
-.face { width: 100%; height: 100%; display: grid; place-items: center; background: var(--sur); }
-.faceAv { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 36px; font-weight: 700; color: #fff; }
-.tag { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 4px; background: var(--app); color: var(--ink); border-radius: 99px; padding: 5px 10px; font-size: 12px; font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
-.stamp { position: absolute; top: 16px; font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 99px; opacity: 0; color: #fff; }
-.yes { left: 14px; background: var(--ok); }
-.no { right: 14px; background: var(--ink); color: var(--app); }
-.body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.title { font-weight: 700; font-size: 19px; letter-spacing: -0.02em; line-height: 1.2; }
-.rent { font-weight: 700; font-size: 19px; white-space: nowrap; letter-spacing: -0.02em; }
-.rent small { font-size: 13px; color: var(--mute); font-weight: 500; }
-.meta { display: flex; align-items: center; gap: 6px; color: var(--mute); font-size: 13px; margin-top: 2px; }
-.why { display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; }
-.why b { display: block; font-size: 13px; }
-.why span { font-size: 13px; color: var(--mute); }
-.ring { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: radial-gradient(closest-side, var(--app) 78%, transparent 80%), conic-gradient(var(--rose) calc(var(--p) * 1%), var(--line) 0); }
-.prompt { background: var(--sur); border-radius: 12px; padding: 10px 12px; }
-.prompt small { display: block; font-size: 12px; color: var(--mute); font-weight: 600; }
-.prompt p { margin: 2px 0 0; font-size: 15px; font-weight: 500; line-height: 1.35; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 13px; }
-.facts > div { display: flex; gap: 6px; align-items: center; }
-.yesFact { color: var(--ink); }
-.yesFact svg { color: var(--ok); }
-.noFact { color: var(--mute); }
-.costs { font-size: 12px; color: var(--mute); margin-top: auto; }
-.costs b { color: var(--ink); font-weight: 600; }
+/* Card: the picture takes all the space left after the three reasons, with the
+   key facts written over it. */
+.pic { position: relative; flex: 1; min-height: 0; background: var(--sur); overflow: hidden; }
+.face { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(160deg, color-mix(in srgb, var(--av) 65%, var(--app)), var(--av)); }
+.face span { font-size: 120px; font-weight: 800; line-height: 1; color: var(--app); opacity: .9; margin-top: -40px; letter-spacing: -0.04em; }
+.face .faceBig { font-size: 96px; margin-top: 0; }
+
+.badges { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.liked { display: flex; align-items: center; gap: 5px; background: var(--rose); color: #fff; border-radius: 99px; padding: 6px 11px; font-size: 13px; font-weight: 700; box-shadow: 0 2px 8px -2px color-mix(in srgb, var(--rose) 50%, transparent); }
+.score { background: var(--app); color: var(--rose-ink); border-radius: 99px; padding: 6px 12px; font-size: 14px; font-weight: 800; letter-spacing: -0.01em; box-shadow: 0 2px 8px -2px rgba(0,0,0,.25); font-variant-numeric: tabular-nums; }
+
+.overlay { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 18px 16px; color: #fff; background: linear-gradient(transparent, color-mix(in srgb, var(--ink) 80%, transparent)); }
+.title { font-family: var(--serif); font-size: 32px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
+.sub { font-size: 14px; opacity: .92; margin-top: 2px; }
+.rent { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.rent small { font-size: 14px; font-weight: 500; opacity: .85; }
+
+.stamp { position: absolute; top: 64px; font-weight: 800; font-size: 22px; padding: 6px 16px; border-radius: 12px; border: 3px solid currentColor; opacity: 0; background: var(--app); letter-spacing: .02em; }
+.yes { left: 16px; color: var(--ok); transform: rotate(-12deg); }
+.no { right: 16px; color: var(--ink); transform: rotate(12deg); }
+
+.reasons { list-style: none; margin: 0; padding: 10px 16px 12px; display: grid; gap: 8px; flex: none; }
+.reasons li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.reasons li svg { flex: none; margin-top: 1px; }
+.reasons small { display: block; font-size: 12px; font-weight: 500; color: var(--mute); margin-top: 1px; }
+.ok svg { color: var(--ok); }
+.meh { color: var(--mute); }
+.meh svg { color: var(--mute); }
+
+/* Details sheet */
+.details { padding-bottom: 8px; }
+.detailsPic { height: 168px; border-radius: 16px; overflow: hidden; background: var(--sur); }
+.detailsHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-top: 14px; }
+.detailsHead h1 { font-size: 30px; margin: 0; }
+.scoreSolid { flex: none; background: var(--rose); color: #fff; border-radius: 99px; padding: 6px 12px; font-size: 14px; font-weight: 800; }
+.details .reasons { padding: 0; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.facts div { background: var(--sur); border-radius: 12px; padding: 10px 12px; }
+.facts span { display: block; font-size: 12px; color: var(--mute); }
+.facts b { display: flex; align-items: center; gap: 4px; font-size: 15px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.prompt { background: var(--rose-l); border-radius: 14px; padding: 12px 14px; margin-top: 14px; }
+.prompt small { display: block; font-size: 12px; color: var(--rose-ink); font-weight: 700; }
+.prompt p { margin: 2px 0 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.habits { display: grid; }
+.habits div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; font-size: 14px; }
+.habits div + div { border-top: 1px solid var(--line); }
+.habits span { color: var(--mute); }
+.habits b { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.same svg { color: var(--ok); }
+.diff { color: var(--mute); }

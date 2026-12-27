@@ -2,7 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { listings, me as sampleMe, sampleHousehold, seekers } from "@/lib/mock-data";
-import type { Candidate, Expense, Household, Profile, Role } from "@/lib/types";
+import { DEFAULT_ROOM } from "@/lib/room";
+import type { Candidate, Expense, Household, MyRoom, Profile, Role } from "@/lib/types";
 
 // Client-side app state backed by sample data and localStorage.
 // When Supabase lands, swap these setters for server actions / queries and
@@ -15,6 +16,8 @@ type Vacancy = { rent: number; movingOut: string };
 type State = {
   profile: Profile;
   role: Role;
+  /** Room details for listers, from the questionnaire. */
+  room: MyRoom;
   seen: string[];
   used: number;
   unlimited: boolean;
@@ -26,6 +29,7 @@ type State = {
 type Ctx = State & {
   candidates: Candidate[];
   setRole: (r: Role) => void;
+  setRoom: (r: MyRoom) => void;
   updateProfile: (p: Partial<Profile>) => void;
   swipe: (c: Candidate, like: boolean) => { matched: boolean };
   goUnlimited: () => void;
@@ -49,6 +53,7 @@ function initialState(): State {
   return {
     profile: sampleMe,
     role: "seeker",
+    room: DEFAULT_ROOM,
     seen: [],
     used: 3,
     unlimited: false,
@@ -73,6 +78,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setState((s) => ({
           ...s,
           profile: saved.profile ?? s.profile,
+          role: saved.role ?? s.role,
+          room: saved.room ?? s.room,
           household: saved.household ?? s.household,
           vacancy: saved.vacancy ?? null,
         }));
@@ -88,12 +95,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ profile: state.profile, household: state.household, vacancy: state.vacancy }),
+        JSON.stringify({ profile: state.profile, role: state.role, room: state.room, household: state.household, vacancy: state.vacancy }),
       );
     } catch {
       /* ignore */
     }
-  }, [state.profile, state.household, state.vacancy]);
+  }, [state.profile, state.role, state.room, state.household, state.vacancy]);
 
   const toast = useCallback((msg: string) => {
     setToastMsg(msg);
@@ -108,6 +115,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toastMsg,
       toast,
       setRole: (role) => setState((s) => ({ ...s, role })),
+      setRoom: (room) => setState((s) => ({ ...s, room, seen: [] })),
       updateProfile: (p) => setState((s) => ({ ...s, profile: { ...s.profile, ...p }, seen: [] })),
       swipe: (c, like) => {
         const matched = like && c.item.likedYou;

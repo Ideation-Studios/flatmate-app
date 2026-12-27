@@ -1,0 +1,20 @@
+.wrap { position: relative; }
+.box { position: relative; display: flex; align-items: center; height: 56px; border-radius: 99px; background: var(--app); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.box:focus-within { border-color: var(--ink); }
+.icon { position: absolute; left: 18px; color: var(--ink); pointer-events: none; }
+.input { width: 100%; height: 100%; border: 0; background: none; border-radius: 99px; padding: 0 48px 0 50px; font-size: 16px; font-weight: 500; outline: none; }
+.input::placeholder { color: var(--mute); font-weight: 400; }
+/* Idle state: the current area sits over the empty input, so tapping anywhere focuses it. */
+.current { position: absolute; left: 50px; right: 20px; pointer-events: none; font-size: 16px; font-weight: 600; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.current small { display: block; font-size: 12px; font-weight: 500; color: var(--mute); }
+.clear { position: absolute; right: 6px; width: 44px; height: 44px; border: 0; background: none; border-radius: 50%; display: grid; place-items: center; color: var(--mute); }
+
+.list { position: absolute; z-index: 30; top: calc(100% + 8px); left: 0; right: 0; list-style: none; margin: 0; padding: 6px; max-height: min(420px, 60vh); overflow-y: auto; background: var(--app); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 20px 40px -16px rgba(20, 20, 19, .35); }
+.option { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 10px; border-radius: 14px; cursor: pointer; }
+.option[aria-selected="true"] { background: var(--sur); }
+.pinIcon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--sur); color: var(--ink); flex: none; }
+.option[aria-selected="true"] .pinIcon { background: var(--app); }
+.name { flex: 1; font-weight: 600; font-size: 15px; }
+.name small { margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--rose-ink); }
+.count { font-size: 13px; color: var(--mute); white-space: nowrap; }
+.none { padding: 14px; font-size: 14px; color: var(--mute); }

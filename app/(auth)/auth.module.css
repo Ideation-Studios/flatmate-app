@@ -1,0 +1,52 @@
+/* Login and questionnaire: a single centred column on white, scrolls on its own
+   because body has overflow hidden. */
+.page { height: 100%; overflow-y: auto; background: var(--app); display: flex; flex-direction: column; align-items: center; padding: max(24px, env(safe-area-inset-top, 0px)) 20px calc(24px + env(safe-area-inset-bottom, 0px)); }
+.col { width: 100%; max-width: 420px; display: flex; flex-direction: column; flex: 1; }
+.brand { font-size: 28px; }
+.hero { margin: 40px 0 28px; }
+.hero h1 { font-size: 44px; }
+.hero p { margin-top: 6px; }
+
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.pw { position: relative; }
+.pw input { padding-right: 52px; }
+.eye { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; border: 0; background: none; color: var(--mute); display: grid; place-items: center; border-radius: 10px; }
+
+.demo { display: flex; align-items: center; gap: 12px; background: var(--rose-l); border-radius: 14px; padding: 12px 14px; margin: 4px 0 18px; font-size: 14px; }
+.demo div { flex: 1; color: var(--ink); }
+.demo b { font-weight: 700; }
+.demo span { display: block; color: var(--rose-ink); font-weight: 600; font-size: 13px; }
+.demo button { border: 0; background: var(--app); color: var(--rose-ink); font-weight: 600; font-size: 14px; border-radius: 10px; padding: 0 12px; min-height: 44px; flex: none; }
+.foot { margin-top: auto; padding-top: 32px; text-align: center; }
+
+/* Questionnaire */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.count { font-size: 13px; color: var(--mute); font-weight: 600; font-variant-numeric: tabular-nums; }
+.progress { height: 4px; border-radius: 99px; background: var(--line); margin-top: 16px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--rose); border-radius: inherit; transition: width .3s var(--ease); }
+.step { margin-top: 32px; }
+.step h1 { font-size: 36px; outline: none; }
+.step > p { margin: 6px 0 20px; }
+.q { border: 0; margin: 0 0 20px; padding: 0; }
+.q legend { font-size: 15px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+.roles { display: grid; gap: 10px; }
+.role { display: flex; align-items: center; gap: 14px; text-align: left; border: 1.5px solid var(--line); background: var(--app); border-radius: 16px; padding: 16px; min-height: 76px; transition: border-color .15s, background .15s; }
+.role[aria-pressed="true"] { border-color: var(--rose); background: var(--rose-l); }
+.role svg { flex: none; color: var(--rose); }
+.role b { display: block; font-size: 16px; }
+.role span { font-size: 13px; color: var(--mute); }
+.summary { display: grid; gap: 0; }
+.summary div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 14px; }
+.summary div + div { border-top: 1px solid var(--line); }
+.summary span { color: var(--mute); }
+.summary b { font-weight: 600; text-align: right; }
+.nav { position: sticky; bottom: 0; margin-top: auto; padding-top: 20px; background: linear-gradient(transparent, var(--app) 30%); }
+
+@media (min-width: 640px) {
+  .page { justify-content: center; }
+  .col { flex: none; border: 1px solid var(--line); border-radius: 24px; padding: 32px; max-width: 480px; }
+  .hero { margin-top: 28px; }
+  .nav { position: static; background: none; }
+  .foot { padding-top: 24px; }
+}

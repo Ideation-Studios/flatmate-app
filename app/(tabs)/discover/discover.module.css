@@ -1,0 +1,54 @@
+/* Phones: one column (role switch, headline, deck, quota). The aside only shows on wide screens. */
+.likedLine svg { flex: none; margin-top: 3px; }
+.layout { display: grid; grid-template-areas: "seg" "head" "deck" "quota"; }
+.head { grid-area: head; margin-bottom: 10px; }
+.head h1 { font-size: 27px; margin: 0; }
+.seg { margin-bottom: 10px; }
+/* Short phones: the Like and Pass buttons must stay on screen, so drop the headline
+   (the card itself still shows "Liked you"). */
+@media (max-width: 899px) and (max-height: 800px) { .head { display: none; } }
+.likedLine { display: flex; align-items: flex-start; gap: 6px; margin: 4px 0 0; color: var(--rose-ink); font-size: 14px; font-weight: 600; }
+.seg { grid-area: seg; }
+.deck { grid-area: deck; }
+.quota { grid-area: quota; text-align: center; font-size: 13px; }
+.aside { grid-area: aside; display: none; }
+
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; font-size: 14px; }
+.row + .row { border-top: 1px solid var(--line); }
+.row span { color: var(--mute); }
+.row b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.edit { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 600; font-size: 14px; text-decoration: none; }
+.part { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 12px 0; font-size: 14px; }
+.part + .part { border-top: 1px solid var(--line); }
+.part span { color: var(--mute); }
+.part b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.part > i { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.part > i > i { display: block; height: 100%; border-radius: inherit; background: var(--rose); transition: width .3s var(--ease); }
+.keys { display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--mute); padding: 12px 0; }
+.keys div { display: flex; align-items: center; gap: 10px; }
+.keys kbd { display: inline-grid; place-items: center; width: 32px; height: 28px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: var(--app); color: var(--ink); }
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+    grid-template-areas: "deck head" "deck seg" "deck quota" "deck aside";
+    column-gap: 40px; align-items: start;
+  }
+  .head { margin-bottom: 16px; }
+  :global(.view).page { --view-max: 900px; }
+  .head h1 { font-size: 42px; margin: 4px 0; }
+  .seg { margin-top: 0; margin-bottom: 14px; }
+  .quota { text-align: left; }
+  .aside { display: block; }
+  .aside :global(.h2):first-child { margin-top: 8px; }
+}
+
+/* Role switch and Map/Swipe toggle, shared with the map view. */
+.seg { display: flex; gap: 8px; align-items: center; margin: 8px 0 10px; }
+.role { flex: 1; margin: 0; background: var(--app); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.role button { min-height: 40px; }
+.role button[aria-pressed="true"] { background: var(--ink); color: var(--app); box-shadow: none; }
+.mode { flex: none; display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: var(--app); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.mode button { width: 44px; height: 42px; border: 0; border-radius: 99px; background: none; color: var(--mute); display: grid; place-items: center; }
+.mode button[aria-pressed="true"] { background: var(--ink); color: var(--app); }

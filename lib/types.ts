@@ -3,6 +3,9 @@
 
 export type Role = "seeker" | "lister";
 
+/** WGS84 point. Becomes a PostGIS geography(point) column. */
+export type LatLng = { lat: number; lng: number };
+
 export type HabitKey = "sleep" | "food" | "smoke" | "pets" | "work";
 
 export type Habits = {
@@ -24,6 +27,26 @@ export type Profile = {
   workEmailVerified: boolean;
 };
 
+export type Furnishing = "Unfurnished" | "Semi furnished" | "Fully furnished";
+export type RoomType = "private" | "shared";
+export type Availability = "now" | "next-month" | "later";
+
+/**
+ * The room a lister is filling, from the questionnaire. Becomes their row in
+ * `listings` (room_type, rent, deposit, furnishing, flatmates_now, available,
+ * house_rules; see supabase/migrations/0002_room_details.sql).
+ */
+export type MyRoom = {
+  roomType: RoomType;
+  rent: number;
+  deposit: number;
+  furnishing: Furnishing;
+  /** Other people living in the flat now, not counting the lister or the new flatmate. */
+  flatmatesNow: number;
+  available: Availability;
+  houseRules: string[];
+};
+
 export type MonthlyCosts = { eb: number; wifi: number; groceries: number };
 
 export type Listing = {
@@ -31,11 +54,13 @@ export type Listing = {
   title: string;
   area: string;
   distanceKm: number;
+  /** Listing: where the flat is. Seeker: the centre they want to live near. */
+  location: LatLng;
   rent: number;
   deposit: number;
   flatmates: string[];
   flatmatesNote: string;
-  furnishing: "Unfurnished" | "Semi furnished" | "Fully furnished";
+  furnishing: Furnishing;
   habits: Habits;
   costsPerHead: MonthlyCosts;
   mapSeed: number;
@@ -50,6 +75,8 @@ export type Seeker = {
   age: number;
   from: string;
   distanceKm: number;
+  /** Listing: where the flat is. Seeker: the centre they want to live near. */
+  location: LatLng;
   budget: number;
   job: string;
   moveIn: string;

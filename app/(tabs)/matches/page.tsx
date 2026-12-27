@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 import { useApp } from "@/components/AppProvider";
 import { MapTile } from "@/components/MapTile";
@@ -11,15 +12,22 @@ export default function MatchesPage() {
   const { matches } = useApp();
 
   return (
-    <main className="view">
-      <h1>Matches</h1>
+    <main className="view w-md">
+      <h1>
+        Your <em>matches</em>
+      </h1>
       <p className="sub">When you both like each other, chat opens on WhatsApp.</p>
 
       {matches.length === 0 ? (
-        <div className="blank">
-          <b>No matches yet</b>
-          Like a few listings in Discover. Arjun and Karthik in Thoraipakkam already liked your profile.
-        </div>
+        <section className={styles.hero} aria-label="No matches yet">
+          <h2>
+            Not sure where <em>to start?</em>
+          </h2>
+          <p>Like a few rooms in Discover. Arjun and Karthik in Thoraipakkam already liked your profile, so liking them back is an instant match.</p>
+          <Link href="/discover" className="btn light block">
+            Find my match
+          </Link>
+        </section>
       ) : (
         <ul className={styles.list}>
           {matches.map((m) => (
