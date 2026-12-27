@@ -1,0 +1,27 @@
+.pic { height: 164px; position: relative; flex: none; background: var(--sur); }
+.face { width: 100%; height: 100%; display: grid; place-items: center; background: var(--sur); }
+.faceAv { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font-size: 36px; font-weight: 700; color: #fff; }
+.tag { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 4px; background: var(--app); color: var(--ink); border-radius: 99px; padding: 5px 10px; font-size: 12px; font-weight: 600; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.stamp { position: absolute; top: 16px; font-weight: 800; font-size: 15px; padding: 6px 12px; border-radius: 99px; opacity: 0; color: #fff; }
+.yes { left: 14px; background: var(--ok); }
+.no { right: 14px; background: var(--ink); color: var(--app); }
+.body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.title { font-weight: 700; font-size: 19px; letter-spacing: -0.02em; line-height: 1.2; }
+.rent { font-weight: 700; font-size: 19px; white-space: nowrap; letter-spacing: -0.02em; }
+.rent small { font-size: 13px; color: var(--mute); font-weight: 500; }
+.meta { display: flex; align-items: center; gap: 6px; color: var(--mute); font-size: 13px; margin-top: 2px; }
+.why { display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; }
+.why b { display: block; font-size: 13px; }
+.why span { font-size: 13px; color: var(--mute); }
+.ring { width: 44px; height: 44px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: radial-gradient(closest-side, var(--app) 78%, transparent 80%), conic-gradient(var(--rose) calc(var(--p) * 1%), var(--line) 0); }
+.prompt { background: var(--sur); border-radius: 12px; padding: 10px 12px; }
+.prompt small { display: block; font-size: 12px; color: var(--mute); font-weight: 600; }
+.prompt p { margin: 2px 0 0; font-size: 15px; font-weight: 500; line-height: 1.35; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 13px; }
+.facts > div { display: flex; gap: 6px; align-items: center; }
+.yesFact { color: var(--ink); }
+.yesFact svg { color: var(--ok); }
+.noFact { color: var(--mute); }
+.costs { font-size: 12px; color: var(--mute); margin-top: auto; }
+.costs b { color: var(--ink); font-weight: 600; }

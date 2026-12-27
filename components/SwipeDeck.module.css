@@ -1,0 +1,10 @@
+.deck { position: relative; height: 468px; }
+.card { position: absolute; inset: 0; border-radius: 20px; background: var(--app); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; touch-action: pan-y; user-select: none; transition: transform .3s var(--ease), opacity .3s; box-shadow: 0 8px 24px -16px rgba(0,0,0,.35); }
+.under { transform: scale(.96) translateY(8px); opacity: .6; pointer-events: none; }
+.empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; background: var(--sur); border-radius: 20px; padding: 28px; color: var(--mute); font-size: 14px; }
+.empty b { color: var(--ink); display: block; font-size: 17px; margin-bottom: 4px; }
+.actions { display: flex; justify-content: center; align-items: center; gap: 20px; margin: 16px 0 8px; }
+.round { width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--line); background: var(--app); display: grid; place-items: center; transition: transform .12s, background .15s; box-shadow: 0 4px 12px -6px rgba(0,0,0,.25); }
+.round:active { transform: scale(.94); }
+.round:disabled { opacity: .4; cursor: default; }
+.like { background: var(--rose); border-color: var(--rose); color: #fff; }
